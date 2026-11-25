@@ -95,7 +95,7 @@ raphael7/
 
 ## 6. Timeline
 
-One month, ~20–30 h/week, Mon Nov 23 – Sun Dec 20, 2026: scan (W1) → diff + tests + ADT (W2) → ORU/ORM + IL Core (W3) → release (W4).
+One month, ~20–30 h/week, Mon Nov 23 – Thu Dec 17, 2026 (weeks run Sunday to Thursday): scan (W1) → diff + tests + ADT (W2) → ORU/ORM + IL Core (W3) → release (W4).
 The week-by-week build plan, with exit criteria, is in [ROADMAP.md](ROADMAP.md).
 
 ### Month 2 candidates (choose from user feedback, not in advance)

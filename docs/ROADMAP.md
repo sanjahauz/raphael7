@@ -6,7 +6,7 @@ Last updated: 25 Nov 2026
 
 **Month-1 goal:** ship Raphael7 v1 to GitHub + PyPI and get the first people trying it on their own (test or de-identified) messages.
 
-Rhythm: ~20–30 h/week. Each week ends with a tagged release, so something works even if a later week slips. Outreach runs in parallel and is tracked outside this repo.
+Rhythm: ~20–30 h/week. Weeks run Sunday to Thursday; Thursday is for wrap-up (review, fixes, tag), not new features. Each week ends with a tagged release, so something works even if a later week slips. Outreach runs in parallel and is tracked outside this repo.
 
 Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ waiting on someone
 
@@ -14,15 +14,15 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 | # | Dates | Focus | Release | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Mon Nov 23 – Sun Nov 29 | Parser, sample corpus, `raphael7 scan` | `v0.1` | 🔄 |
-| 2 | Mon Nov 30 – Sun Dec 6 | `raphael7 diff`, snapshots, `raphael7 test`, ADT → FHIR | `v0.2` | ⬜ |
-| 3 | Mon Dec 7 – Sun Dec 13 | ORU + ORM → FHIR, IL Core validation | `v0.3` | ⬜ |
-| 4 | Mon Dec 14 – Sun Dec 20 | HTML report, docs, benchmark, release | `v1.0` | ⬜ |
-| — | Mon Dec 21 | Month-1 review, pick month-2 focus | — | ⬜ |
+| 1 | Mon Nov 23 – Thu Nov 26 | Parser, sample corpus, `raphael7 scan` | `v0.1` | 🔄 |
+| 2 | Sun Nov 29 – Thu Dec 3 | `raphael7 diff`, snapshots, `raphael7 test`, ADT → FHIR | `v0.2` | ⬜ |
+| 3 | Sun Dec 6 – Thu Dec 10 | ORU + ORM → FHIR, IL Core validation | `v0.3` | ⬜ |
+| 4 | Sun Dec 13 – Thu Dec 17 | HTML report, docs, benchmark, release | `v1.0` | ⬜ |
+| — | Sun Dec 20 | Month-1 review, pick month-2 focus | — | ⬜ |
 
 ---
 
-## Week 1 — Nov 23 to Nov 29 · `v0.1` 🔄
+## Week 1 — Nov 23 to Nov 26 · `v0.1` 🔄
 
 **Goal:** a tolerant parser and `raphael7 scan` that groups a synthetic corpus by variation and flags outliers.
 
@@ -65,13 +65,10 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 | Day | Work |
 | --- | --- |
-| Mon | License + GitHub repo 👤; repo setup, CI 🤖; hl7apy spike 🤝 |
-| Tue | Tokenizer: encoding chars, fields, components, escapes 🤖 |
-| Wed | Terminators, MLLP, batch files; strict/tolerant; round-trip test 🤖 |
-| Thu | Synthetic corpus 🤖, realism check 👤 |
-| Fri | Signatures + exact clusters 🤖 |
-| Sat | Near neighbours, outliers, stats, terminal + JSON output 🤖 |
-| Sun | Buffer; review and tag `v0.1` 👤 |
+| Mon | License + GitHub repo 👤; repo setup, CI 🤖; hl7apy spike 🤝; parser 🤖 |
+| Tue | Synthetic corpus 🤖, realism check 👤; signatures + exact clusters 🤖 |
+| Wed | Near neighbours, outliers, stats, terminal + JSON output 🤖; tag `v0.1` 👤 |
+| Thu | Wrap-up: ready for testers 🤖, review 👤 |
 
 **Exit criteria**
 - `raphael7 scan samples/` shows the main clusters, the "vendor" variants as close neighbours, and the broken messages as outliers with warnings
@@ -81,7 +78,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 ---
 
-## Week 2 — Nov 30 to Dec 6 · `v0.2` ⬜
+## Week 2 — Nov 29 to Dec 3 · `v0.2` ⬜
 
 **Goal:** turn chosen messages into regression tests, and produce the first FHIR resources from ADT.
 
@@ -97,13 +94,11 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 | Day | Work |
 | --- | --- |
-| Mon | `diff` between two messages 🤖 |
-| Tue | `diff` between two clusters 🤖 |
-| Wed | `snapshot` 🤖 |
-| Thu | `test` + pytest plugin 🤖 |
-| Fri | FHIR scaffolding, PID → Patient 🤖 |
-| Sat | PV1 → Encounter, `raphael7 fhir` 🤖; mapping review 👤 |
-| Sun | Buffer; review and tag `v0.2` 👤 |
+| Sun | `diff` between two messages and between two clusters 🤖 |
+| Mon | `snapshot` 🤖 |
+| Tue | `test` + pytest plugin 🤖 |
+| Wed | FHIR scaffolding, PID → Patient, PV1 → Encounter, `raphael7 fhir` 🤖 |
+| Thu | Wrap-up: mapping review 👤, fixes 🤖, tag `v0.2` 👤 |
 
 **Exit criteria**
 - Changing a parser or mapping detail makes `raphael7 test` fail with a readable diff
@@ -111,7 +106,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 ---
 
-## Week 3 — Dec 7 to Dec 13 · `v0.3` ⬜
+## Week 3 — Dec 6 to Dec 10 · `v0.3` ⬜
 
 **Goal:** cover ORU and ORM, and validate output against IL Core.
 
@@ -131,7 +126,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 ---
 
-## Week 4 — Dec 14 to Dec 20 · `v1.0` ⬜
+## Week 4 — Dec 13 to Dec 17 · `v1.0` ⬜
 
 **Goal:** a polished, installable release.
 
@@ -150,7 +145,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 ---
 
-## Month-1 review — Mon Dec 21 ⬜
+## Month-1 review — Sun Dec 20 ⬜
 
 - [ ] 🤝 Check against the success criteria ([PROJECT_PLAN §8](PROJECT_PLAN.md#8-success-criteria))
 - [ ] 👤 Pick the month-2 focus from the [candidates](PROJECT_PLAN.md#month-2-candidates-choose-from-user-feedback-not-in-advance) (engine-lite, AI mapping helper, Mirth channel analyzer, drift monitoring), based on user feedback rather than chosen in advance
