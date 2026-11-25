@@ -1,6 +1,6 @@
 # Roadmap — Month 1
 
-Last updated: 23 Nov 2026
+Last updated: 25 Nov 2026
 
 **Where we are:** planning done ([project plan](PROJECT_PLAN.md)). Week 1 starts today: repo, parser, sample corpus, `raphael7 scan`.
 
@@ -53,7 +53,13 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
   - [x] Outliers (rare segment order, other version, missing fields, rare parse issues, files without messages), Z-segment list, field-usage stats
     - **Decision (25 Nov):** cut-offs. Segment order used by 20% or less of the feed is odd (vendor A: 3 of 29 results with an extra NTE). A parse issue in half the feed or more is a habit, reported once (vendor B's `\n` in all 60). A message leaving 2 or more fields empty that all others fill is cut short (`truncated.hl7`), compared only when there are at least 3 others.
   - [x] Terminal report (Rich) + `--json`, opening with a summary of counts
-- [ ] 👤 Tag `v0.1`
+- [x] 👤 Tag `v0.1`
+- [ ] 🤖 Ready for testers (Thu 26 Nov), before outreach starts
+  - [ ] README quick start: `uvx --from git+https://github.com/sanjahauz/raphael7@v0.1 raphael7 scan <folder>`, and how to read the report
+  - [ ] Privacy note: no network calls; the report holds positions, sender names (MSH-3/4) and file names, never field values; real file names may contain MRNs
+  - [ ] GitHub issue template for feedback: summary + `--json`, never the messages
+  - [ ] Version in `pyproject.toml` matches the tag (`0.1.0`; tag moved to the bump)
+  - [ ] Clean install check with `uvx` from git
 
 **Suggested order**
 
@@ -86,6 +92,18 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 - [ ] 🤝 ADT → Patient (PID) and Encounter (PV1), following the [HL7 v2-to-FHIR IG](https://hl7.org/fhir/uv/v2mappings/). 🤖 implements, 👤 reviews the mapping choices
 - [ ] 🤖 `raphael7 fhir <msg>` for ADT
 - [ ] 👤 Tag `v0.2`
+
+**Suggested order**
+
+| Day | Work |
+| --- | --- |
+| Mon | `diff` between two messages 🤖 |
+| Tue | `diff` between two clusters 🤖 |
+| Wed | `snapshot` 🤖 |
+| Thu | `test` + pytest plugin 🤖 |
+| Fri | FHIR scaffolding, PID → Patient 🤖 |
+| Sat | PV1 → Encounter, `raphael7 fhir` 🤖; mapping review 👤 |
+| Sun | Buffer; review and tag `v0.2` 👤 |
 
 **Exit criteria**
 - Changing a parser or mapping detail makes `raphael7 test` fail with a readable diff
