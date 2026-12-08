@@ -2,7 +2,7 @@
 
 Last updated: 8 Dec 2026
 
-**Where we are:** week 1 is done up to the `v0.1` tag; its tester-readiness task runs to Thu 10 Dec. Weeks 2–4 moved back by 2 weeks (decided 8 Dec), so v1.0 is now due Thu 31 Dec.
+**Where we are:** week 1 is done and `v0.1.1` is ready for testers (8 Dec). Weeks 2–4 moved back by 2 weeks (decided 8 Dec), so v1.0 is now due Thu 31 Dec. Next: week 2 starts Sun 13 Dec.
 
 **Month-1 goal:** ship Raphael7 v1 to GitHub + PyPI and get the first people trying it on their own (test or de-identified) messages.
 
@@ -14,7 +14,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 | # | Dates | Focus | Release | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Mon Nov 23 – Thu Dec 10 | Parser, sample corpus, `raphael7 scan` | `v0.1` | 🔄 |
+| 1 | Mon Nov 23 – Thu Dec 10 | Parser, sample corpus, `raphael7 scan` | `v0.1.1` | ✅ |
 | 2 | Sun Dec 13 – Thu Dec 17 | `raphael7 diff`, snapshots, `raphael7 test`, ADT → FHIR | `v0.2` | ⬜ |
 | 3 | Sun Dec 20 – Thu Dec 24 | ORU + ORM → FHIR, IL Core validation | `v0.3` | ⬜ |
 | 4 | Sun Dec 27 – Thu Dec 31 | HTML report, docs, benchmark, release | `v1.0` | ⬜ |
@@ -22,7 +22,7 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
 
 ---
 
-## Week 1 — Nov 23 to Dec 10 · `v0.1` 🔄
+## Week 1 — Nov 23 to Dec 10 · `v0.1.1` ✅
 
 **Goal:** a tolerant parser and `raphael7 scan` that groups a synthetic corpus by variation and flags outliers.
 
@@ -54,16 +54,16 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
     - **Decision (25 Nov):** cut-offs. Segment order used by 20% or less of the feed is odd (vendor A: 3 of 29 results with an extra NTE). A parse issue in half the feed or more is a habit, reported once (vendor B's `\n` in all 60). A message leaving 2 or more fields empty that all others fill is cut short (`truncated.hl7`), compared only when there are at least 3 others.
   - [x] Terminal report (Rich) + `--json`, opening with a summary of counts
 - [x] 👤 Tag `v0.1`
-- [ ] 🤖 Ready for testers (Thu 10 Dec, moved from 26 Nov), before outreach starts
-  - [ ] README quick start: `uvx --from git+https://github.com/sanjahauz/raphael7@v0.1.1 raphael7 scan <folder>`, and how to read the report
-  - [ ] Privacy note: no network calls; the report holds positions, sender names (MSH-3/4) and file names, never field values; real file names may contain MRNs
-  - [ ] GitHub issue template for feedback: summary + `--json`, never the messages
-  - [ ] Version in `pyproject.toml` matches the tag: `0.1.1`, tagged `v0.1.1` 👤 after the merge
+- [x] 🤖 Ready for testers (Thu 10 Dec, moved from 26 Nov), before outreach starts
+  - [x] README quick start: `uvx --from git+https://github.com/sanjahauz/raphael7@v0.1.1 raphael7 scan <folder>`, and how to read the report
+  - [x] Privacy note: no network calls; the report holds positions, sender names (MSH-3/4) and file names, never field values; real file names may contain MRNs
+  - [x] GitHub issue template for feedback: summary + `--json`, never the messages
+  - [x] Version in `pyproject.toml` matches the tag: `0.1.1`, tagged `v0.1.1` 👤 after the merge
     - **Decision (8 Dec):** leave `v0.1` where it is and tag `v0.1.1`, instead of moving `v0.1` onto the bump.
     - **Why:** `v0.1` is already on GitHub. Moving it means force-pushing a published tag, so anyone who fetched it would get a different commit under the same name.
-  - [ ] Scan never shows message text: a segment ID is kept only if it is 1–3 letters or digits followed by `|` (`Pid|1` → `Pid`); anything else shows as `???`
+  - [x] Scan never shows message text: a segment ID is kept only if it is 1–3 letters or digits followed by `|` (`Pid|1` → `Pid`); anything else shows as `???`
     - **Why (8 Dec):** a raw newline inside a value (OBX-5, NTE-3) puts text on its own line, which the parser reads as a segment ID (`JOHN SMITH 123456789`, or just `Joe`).
-  - [ ] Clean install check with `uvx` from git
+  - [x] Clean install check with `uvx` from git
 
 **Suggested order**
 
