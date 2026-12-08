@@ -1,0 +1,45 @@
+name: Scan feedback
+description: Tell us how raphael7 scan did on your feed. Never paste or attach HL7 messages.
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste or attach HL7 messages**, not even test or de-identified ones. The report is enough.
+        Check file names before sharing: rename any that contain MRNs or patient names.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `raphael7 --version`
+      placeholder: raphael7 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Report summary
+      description: The summary block at the top of the terminal report (Files read … Odd ones out).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What was wrong or surprising?
+      description: E.g. a message flagged as odd that is normal for this sender, two shapes that should be one, or a crash.
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: JSON report (optional)
+      description: Output of `raphael7 scan <folder> --json`, or the part that matters. Check it for file names first.
+      render: json
+  - type: checkboxes
+    id: no-phi
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no HL7 messages and no patient data.
+          required: true
