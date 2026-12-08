@@ -14,12 +14,12 @@ the messages themselves.
 import re
 from dataclasses import dataclass
 
-from raphael7.parser import Field, Message
+from raphael7.parser import Field, Message, Segment
 
 # Shown instead of a segment ID that could hold message text.
 HIDDEN_SEGMENT_ID = "???"
 
-# Up to 3 letters or digits: a typo like "Pid" or "ZP1", too short to hold data.
+# Up to 3 letters or digits, like the typo "Pid".
 _SHORT_ID = re.compile(r"[A-Za-z0-9]{1,3}")
 
 
@@ -85,26 +85,28 @@ def segment_order(msg: Message) -> tuple[str, ...]:
     """
     order = []
     for seg in msg.segments:
-        seg_id = reported_segment_id(seg.id)
+        seg_id = reported_segment_id(seg)
         if not order or order[-1] != seg_id:
             order.append(seg_id)
     return tuple(order)
 
 
-def reported_segment_id(seg_id: str) -> str:
-    """The segment ID as scan reports it: kept if short, hidden otherwise.
+def reported_segment_id(seg: Segment) -> str:
+    """The segment ID as scan reports it: kept if it looks like one, hidden otherwise.
 
     The parser takes everything before the first field separator as the
     segment ID. A line with no "|", such as the second half of an OBX-5
-    or NTE-3 value split by a raw newline, becomes one long "ID" made of
-    patient text. The report must never carry values, so anything longer
-    than 3 characters, or with other than letters and digits, is shown
-    as ???. A short bad ID like "Pid" is kept: it shows the typo and is
-    too short to hold data. The parser still keeps the raw text
-    (lossless) and its bad-segment-id issue.
+    or NTE-3 value split by a raw newline, becomes an "ID" made of
+    patient text: "JOHN SMITH 123456789", or just "Joe". The report must
+    never carry values, so the ID is kept only when it looks like a
+    segment: 1 to 3 letters or digits followed by a field separator
+    ("Pid|1", a casing typo worth showing). Anything else is shown as ???.
+    The parser still keeps the raw text (lossless) and its
+    bad-segment-id issue.
     """
-    if _SHORT_ID.fullmatch(seg_id):
-        return seg_id
+    has_separator = len(seg.fields) > 0
+    if has_separator and _SHORT_ID.fullmatch(seg.id):
+        return seg.id
     return HIDDEN_SEGMENT_ID
 
 
@@ -120,7 +122,7 @@ def populated_positions(msg: Message) -> tuple[Position, ...]:
     for seg in msg.segments:
         for number, fld in enumerate(seg.fields, start=1):
             if _is_populated(fld):
-                found.add(Position(reported_segment_id(seg.id), number))
+                found.add(Position(reported_segment_id(seg), number))
     return tuple(sorted(found, key=_position_key))
 
 
