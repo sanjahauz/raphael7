@@ -11,9 +11,16 @@ feed can be scanned in a stream (or in several processes) without keeping
 the messages themselves.
 """
 
+import re
 from dataclasses import dataclass
 
 from raphael7.parser import Field, Message
+
+# Shown instead of a segment ID that could hold message text.
+HIDDEN_SEGMENT_ID = "???"
+
+# Up to 3 letters or digits: a typo like "Pid" or "ZP1", too short to hold data.
+_SHORT_ID = re.compile(r"[A-Za-z0-9]{1,3}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,9 +85,27 @@ def segment_order(msg: Message) -> tuple[str, ...]:
     """
     order = []
     for seg in msg.segments:
-        if not order or order[-1] != seg.id:
-            order.append(seg.id)
+        seg_id = reported_segment_id(seg.id)
+        if not order or order[-1] != seg_id:
+            order.append(seg_id)
     return tuple(order)
+
+
+def reported_segment_id(seg_id: str) -> str:
+    """The segment ID as scan reports it: kept if short, hidden otherwise.
+
+    The parser takes everything before the first field separator as the
+    segment ID. A line with no "|", such as the second half of an OBX-5
+    or NTE-3 value split by a raw newline, becomes one long "ID" made of
+    patient text. The report must never carry values, so anything longer
+    than 3 characters, or with other than letters and digits, is shown
+    as ???. A short bad ID like "Pid" is kept: it shows the typo and is
+    too short to hold data. The parser still keeps the raw text
+    (lossless) and its bad-segment-id issue.
+    """
+    if _SHORT_ID.fullmatch(seg_id):
+        return seg_id
+    return HIDDEN_SEGMENT_ID
 
 
 def populated_positions(msg: Message) -> tuple[Position, ...]:
@@ -95,7 +120,7 @@ def populated_positions(msg: Message) -> tuple[Position, ...]:
     for seg in msg.segments:
         for number, fld in enumerate(seg.fields, start=1):
             if _is_populated(fld):
-                found.add(Position(seg.id, number))
+                found.add(Position(reported_segment_id(seg.id), number))
     return tuple(sorted(found, key=_position_key))
 
 

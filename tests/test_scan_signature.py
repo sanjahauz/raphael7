@@ -94,3 +94,20 @@ def test_another_sender_is_another_signature():
     b = msg(MSH.replace("|APP|FAC|", "|APP|FAC_NORTH|"), "PID|1||111")
     assert signature(a) != signature(b)
     assert str(signature(b).sender) == "APP at FAC_NORTH"
+
+
+def test_a_line_without_separators_is_hidden_from_the_shape():
+    # A raw newline inside a value puts its second half on its own line.
+    sig = signature(msg(MSH, "JOHN SMITH 123456789", "PID|1"))
+    assert sig.segments == ("MSH", "???", "PID")
+
+
+def test_a_long_bad_id_with_fields_is_hidden_from_positions():
+    sig = signature(msg(MSH, "COHEN DANA|x", "PID|1"))
+    assert sig.segments == ("MSH", "???", "PID")
+    assert positions(sig, "???") == ["???-1"]
+
+
+def test_a_short_bad_id_is_kept_to_show_the_typo():
+    sig = signature(msg(MSH, "Pid|1"))
+    assert sig.segments == ("MSH", "Pid")
