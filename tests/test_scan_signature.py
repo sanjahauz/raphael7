@@ -111,3 +111,9 @@ def test_a_long_bad_id_with_fields_is_hidden_from_positions():
 def test_a_short_bad_id_is_kept_to_show_the_typo():
     sig = signature(msg(MSH, "Pid|1"))
     assert sig.segments == ("MSH", "Pid")
+
+
+def test_a_short_name_on_its_own_line_is_hidden():
+    # "Joe" fits in 3 characters, but with no "|" after it, it is text, not a segment.
+    sig = signature(msg(MSH, "Joe", "PID|1"))
+    assert sig.segments == ("MSH", "???", "PID")
