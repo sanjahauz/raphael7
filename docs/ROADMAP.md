@@ -55,10 +55,14 @@ Who: 🤖 Claude · 👤 Sanja · 🤝 together. Claude builds and Sanja reviews
   - [x] Terminal report (Rich) + `--json`, opening with a summary of counts
 - [x] 👤 Tag `v0.1`
 - [ ] 🤖 Ready for testers (Thu 10 Dec, moved from 26 Nov), before outreach starts
-  - [ ] README quick start: `uvx --from git+https://github.com/sanjahauz/raphael7@v0.1 raphael7 scan <folder>`, and how to read the report
+  - [ ] README quick start: `uvx --from git+https://github.com/sanjahauz/raphael7@v0.1.1 raphael7 scan <folder>`, and how to read the report
   - [ ] Privacy note: no network calls; the report holds positions, sender names (MSH-3/4) and file names, never field values; real file names may contain MRNs
   - [ ] GitHub issue template for feedback: summary + `--json`, never the messages
-  - [ ] Version in `pyproject.toml` matches the tag (`0.1.0`; tag moved to the bump)
+  - [ ] Version in `pyproject.toml` matches the tag: `0.1.1`, tagged `v0.1.1` 👤 after the merge
+    - **Decision (8 Dec):** leave `v0.1` where it is and tag `v0.1.1`, instead of moving `v0.1` onto the bump.
+    - **Why:** `v0.1` is already on GitHub. Moving it means force-pushing a published tag, so anyone who fetched it would get a different commit under the same name.
+  - [ ] Scan never shows message text: a segment ID is kept only if it is 1–3 letters or digits followed by `|` (`Pid|1` → `Pid`); anything else shows as `???`
+    - **Why (8 Dec):** a raw newline inside a value (OBX-5, NTE-3) puts text on its own line, which the parser reads as a segment ID (`JOHN SMITH 123456789`, or just `Joe`).
   - [ ] Clean install check with `uvx` from git
 
 **Suggested order**
