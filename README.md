@@ -11,7 +11,7 @@ A Python command-line tool that scans a real HL7 v2 message feed, finds the vari
 You need [uv](https://docs.astral.sh/uv/). Nothing to install besides that:
 
 ```sh
-uvx --from git+https://github.com/sanjahauz/raphael7@v0.1 raphael7 scan <folder>
+uvx --from git+https://github.com/sanjahauz/raphael7@v0.1.1 raphael7 scan <folder>
 ```
 
 `<folder>` is a folder of HL7 v2 messages: one message per file, batch files (FHS/BHS) or MLLP-framed files, read recursively. Add `--json` for a machine-readable report. The command exits with 1 when there are odd ones out, so a CI job fails on a new one.
