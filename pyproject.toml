@@ -1,6 +1,6 @@
 [project]
 name = "raphael7"
-version = "0.0.1"
+version = "0.1.0"
 description = "Scan messy HL7 v2 feeds, turn messages into regression tests, and check v2 → FHIR R4 (IL Core) output."
 readme = "README.md"
 license = "Apache-2.0"
